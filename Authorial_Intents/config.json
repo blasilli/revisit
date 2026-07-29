@@ -1,0 +1,923 @@
+{
+  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v2.3.2/src/parser/StudyConfigSchema.json",
+  "studyMetadata": {
+    "title": "Authorial Intent Taxonomy",
+    "version": "pilot",
+    "authors": [
+      "Graziano Blasilli",
+      "Marco Angelini"
+    ],
+    "date": "2023-04-30",
+    "description": "A demo of form elements in reVISit.",
+    "organizations": [
+      "Sapienza University of Rome",
+      "Link Campus University"
+    ]
+  },
+  "uiConfig": {
+    "contactEmail": "contact@revisit.dev",
+    "helpTextPath": "demo-survey/assets/help.md",
+    "logoPath": "revisitAssets/revisitLogoSquare.svg",
+    "withProgressBar": true,
+    "autoDownloadStudy": false,
+    "withSidebar": false,
+    "enumerateQuestions": true
+  },
+  "baseComponents": {
+    "intent-question": {
+      "type": "react-component",
+      "path": "Authorial_Intents/assets/Intent.jsx",
+      "instructionLocation": "aboveStimulus",
+      "response": [
+        {
+          "id": "divider1",
+          "type": "divider"
+        },
+        {
+          "id": "validity-title",
+          "type": "textOnly",
+          "prompt": "### Conceptual validity",
+          "restartEnumeration": true
+        },
+        {
+          "id": "validity-score",
+          "prompt": "Rate the **conceptual validity** of the intent.**&nbsp;**",
+          "secondaryText": "The extent to which this intent represents a real, meaningful cause of misleadingness in visualizations.",
+          "infoText": "This is a 5-point Likert scale from 'Not a real/meaningful cause' to 'Clearly a real and meaningful cause'. Select the number that best represents your opinion.",
+          "type": "likert",
+          "numItems": 5,
+          "rightLabel": "Clearly a real and meaningful cause",
+          "leftLabel": "Not a real/meaningful cause"
+        },
+        {
+          "id": "validity-comments",
+          "prompt": "Any comments you would like to share about the **conceptual validity** of this intent?**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "divider2",
+          "type": "divider"
+        },
+        {
+          "id": "clarity-title",
+          "type": "textOnly",
+          "prompt": "### Definition clarity",
+          "restartEnumeration": true
+        },
+        {
+          "id": "clarity-score",
+          "prompt": "Rate the **definition clarity** of the intent.**&nbsp;**",
+          "secondaryText": "The extent to which the definition is precise and unambiguous enough that two independent raters would classify the same case the same way. ",
+          "infoText": "This is a 5-point Likert scale from 'Very Ambiguous' to 'Very Clear'. Select the number that best represents your opinion.",
+          "type": "likert",
+          "numItems": 5,
+          "rightLabel": "Very Clear",
+          "leftLabel": "Very Ambiguous"
+        },
+        {
+          "id": "clarity-comments",
+          "prompt": "Any comments you would like to share about the **definition clarity** of this intent?**&nbsp;**",
+          "secondaryText": "What problems, ambiguities, or edge cases do you see in this definition? Do you find the name unclear, misleading, or inconsistent with its definitions? Please suggest an alternative name if applicable.",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "divider3",
+          "type": "divider"
+        },
+        {
+          "id": "detection-title",
+          "type": "textOnly",
+          "prompt": "### Detection",
+          "restartEnumeration": true
+        },
+        {
+          "id": "detection-score",
+          "prompt": "Rate the **detection** ease of the intent.**&nbsp;**",
+          "secondaryText": "The extent to which this intent can be detected in a visualization, and how easily.",
+          "infoText": "This is a 5-point Likert scale from 'Hard to Detect' to 'Easy to Detect'. Select the number that best represents your opinion.",
+          "type": "likert",
+          "numItems": 5,
+          "leftLabel": "Hard to Detect",
+          "rightLabel": "Easy to Detect"
+        },
+        {
+          "id": "detection-comments",
+          "prompt": "Any comments you would like to share about the **detection** ease of this intent?**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "viz-pipeline-stage",
+          "prompt": "At which stage(s) of the visualization pipeline can this intent influence the visualization?**&nbsp;**",
+          "secondaryText": "Select all that apply.",
+          "infoText": "Select your from the available options.",
+          "minSelections": 0,
+          "type": "checkbox",
+          "options": [
+            "I don't know / Not sure",
+            "**Data collection/sampling**: How the underlying data was gathered, sampled, or selected before any processing, including choices about time range, population, or sources.",
+            "**Data processing**: Cleaning, transforming, aggregating, or filtering the collected data before it is mapped to a visualization.",
+            "**Encoding**: The mapping of data to visual channels, such as position, color, size, or shape, that determines how values are visually represented.",
+            "**Annotation and labeling**: Text elements added on top of the encoding, such as titles, legends, axis labels, and captions, that guide interpretation of the chart",
+            "**Visualization creation**: The overall construction and rendering of the chart or graphic, including layout and size, once encoding has been defined.",
+            "**Context/framing**: The surrounding material outside the chart, such as headlines, accompanying text, or source attribution, that shapes how the visualization is interpreted.",
+            "**Message**: The take-away or claim communicated through the visualization itself, as intended or perceived by the viewer."
+          ],
+          "withOther": true
+        },
+        {
+          "id": "divider4",
+          "type": "divider"
+        },
+        {
+          "id": "strengths-weaknesses-title",
+          "type": "textOnly",
+          "prompt": "### Strengths and weaknesses",
+          "restartEnumeration": true
+        },
+        {
+          "id": "strengths-comments",
+          "prompt": "Any comments you would like to share about the **strengths** of this intent?**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "weaknesses-comments",
+          "prompt": "Any comments you would like to share about the **weaknesses** of this intent?**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "overall-comments",
+          "prompt": "Any **additional overall comments** you would like to share about this intent?**&nbsp;**",
+          "required": false,
+          "location": "belowStimulus",
+          "type": "longText",
+          "placeholder": "Type your answer here..."
+        }
+      ]
+    }
+  },
+  "components": {
+    "consent": {
+      "type": "markdown",
+      "path": "Authorial_Intents/assets/consent.md",
+      "nextButtonText": "Agree",
+      "response": [
+        {
+          "id": "consent",
+          "prompt": "Do you consent to the study and wish to continue?",
+          "requiredValue": "Accept",
+          "location": "belowStimulus",
+          "type": "radio",
+          "options": ["Decline", "Accept"]
+        }
+      ]
+    },
+    "introduction": {
+      "type": "markdown",
+      "path": "Authorial_Intents/assets/introduction.md",
+      "response": []
+    },
+    "profiling": {
+      "type": "questionnaire",
+      "response": [
+        {
+          "id": "education",
+          "prompt": "What is the highest level of education you have completed?",
+          "required": true,
+          "location": "aboveStimulus",
+          "type": "dropdown",
+          "placeholder": "Select the option that best represents your level. Scroll down to see all options.",
+          "options": [
+            "Doctoral Degree",
+            "Master's Degree",
+            "Bachelor's Degree",
+            "High School",
+            "Other",
+            "Prefer not to say"
+          ]
+        },
+        {
+          "id": "position",
+          "prompt": "What is your current position?",
+          "required": true,
+          "location": "aboveStimulus",
+          "type": "dropdown",
+          "placeholder": "Select the option that best represents your position. Scroll down to see all options.",
+          "options": [
+            "Full Professor",
+            "Associate Professor",
+            "Assistant Professor",
+            "Postdoctoral Researcher",
+            "PhD Student",
+            "Master's Student",
+            "Bachelor's Student",
+            "Industry Professional",
+            "Other",
+            "Prefer not to say"
+          ]
+        },
+        {
+          "id": "expertiseMisleading",
+          "prompt": "Rate your expertise in **misleading information** and **use of rhetoric for persuasion** from 1 (very poor) to 7 (excellent).**&nbsp;**",
+          "required": true,
+          "location": "aboveStimulus",
+          "type": "likert",
+          "leftLabel": "Very Poor",
+          "rightLabel": "Excellent",
+          "numItems": 7
+        },
+        {
+          "id": "expertiseVisualization",
+          "prompt": "Rate your expertise in **data visualization** from 1 (very poor) to 7 (excellent).**&nbsp;**",
+          "required": true,
+          "location": "aboveStimulus",
+          "type": "likert",
+          "leftLabel": "Very Poor",
+          "rightLabel": "Excellent",
+          "numItems": 7
+        },
+        {
+          "id": "expertiseMisleadingVisualizations",
+          "prompt": "Rate your expertise in **misleading visualizations analysis** from 1 (very poor) to 7 (excellent).**&nbsp;**",
+          "required": true,
+          "location": "aboveStimulus",
+          "type": "likert",
+          "leftLabel": "Very Poor",
+          "rightLabel": "Excellent",
+          "numItems": 7
+        }
+      ]
+    },
+    "aesthetic_driven_misrepresentation": {
+      "baseComponent": "intent-question",
+      "meta": {
+        "intentId": "aesthetic_driven_misrepresentation"
+      },
+      "parameters": {
+        "intentId": "aesthetic_driven_misrepresentation",
+        "imageId": "2024-03",
+        "imageName": "VisLies 2024 — “A Plot of Bubbles”",
+        "imageDescription": "An infographic on global beer consumption, styled as a glass of beer. The infographic uses a Voronoi Treemap — regions whose irregular areas are supposed to be proportional to each country's consumption — styled to look like the bubbles at the top of a glass of beer, and irregular shapes of that kind are hard to compare by eye.",
+        "why": "The designer's own stated goal was to make the chart “look fancy and stylistically themed” as a beer glass, which is precisely the aesthetic priority the definition describes. Choosing irregular, organically shaped Voronoi regions over a plain bar or pie chart trades away the reader's ability to compare country values accurately in exchange for visual appeal — form over function, with no persuasive agenda behind it."
+      }
+    },
+    "bias_exploitation": {
+      "baseComponent": "intent-question",
+      "meta": {
+        "intentId": "bias_exploitation"
+      },
+      "parameters": {
+        "intentId": "bias_exploitation",
+        "imageId": "2023-02",
+        "imageName": "VisLies 2023 — “Plummeting Up”",
+        "imageDescription": "A plot of the U.S. unemployment rate during the COVID-19 pandemic. The vertical axis is inverted, so the unemployment rate appears to take a big dip during the COVID-19 pandemic.",
+        "why": "Readers automatically read a downward-sloping line as “decreasing” and an upward slope as “increasing” — a deeply ingrained visual heuristic. By flipping the y-axis so 0% is at the top, the chart weaponizes that exact heuristic: a sharp rise in unemployment is rendered as a plunge, exploiting the reader's default reading rather than any ambiguity in the underlying data."
+      }
+    },
+    "claim_supporting_manipulation": {
+      "baseComponent": "intent-question",
+      "meta": {
+        "intentId": "claim_supporting_manipulation"
+      },
+      "parameters": {
+        "intentId": "claim_supporting_manipulation",
+        "imageId": "2021-04",
+        "imageName": "VisLies 2021 — “Correlations and Causations”",
+        "imageDescription": "A scatter plot comparing vaccinated people and total COVID-19 deaths across US states, titled 'VACCINES KILL!'. It plots raw counts of vaccinated people and COVID-19 deaths, so both vary with population and create a false positive correlation.",
+        "why": "Both variables are left unnormalized by population on purpose, generating a spurious correlation that is then captioned with an explicit causal claim (“VACCINES KILL!”). This is a purpose-built chart shaped to support a predetermined narrative rather than an honest exploration of the data."
+      }
+    },
+    "context_distortion": {
+      "baseComponent": "intent-question",
+      "meta": {
+        "intentId": "context_distortion"
+      },
+      "parameters": {
+        "intentId": "context_distortion",
+        "imageId": "2023-04",
+        "imageName": "VisLies 2023 — “Too Many Axes”",
+        "imageDescription": "A plot of total military expenditures from six nations (China, India, Russia, Saudi Arabia, U.K., U.S.). The plot uses different left and right y-axis scales for the same measure, with the U.S. series read from a separate axis while the other five countries all share the left axis.",
+        "why": "The chart visually invites a direct cross-country comparison — one plot, one set of lines, one measure (military spending). The fact that the U.S. line is read off an entirely different, differently scaled axis is essential context for interpreting the chart correctly, and it is buried in small print rather than made salient, so the U.S. trajectory looks far more comparable to the other five countries than the real numbers support."
+      }
+    },
+    "deliberate_reader_confusion": {
+      "baseComponent": "intent-question",
+      "meta": {
+        "intentId": "deliberate_reader_confusion"
+      },
+      "parameters": {
+        "intentId": "deliberate_reader_confusion",
+        "imageId": "2016-11",
+        "imageName": "VisLies 2016 — “Axis Scales”",
+        "imageDescription": "A GEICO insurance advertisement using stacked wedges of cheese as “bars.” The ad uses a nonsensical axis that mixes unrelated qualities and rankings as if they were comparable numeric values. ",
+        "why": "Rendering incomparable attributes (market rank, a satisfaction percentage, a service hour count, a founding year) as stacked cheese wedges on one shared axis adds complexity that serves no analytical purpose. The ambiguous encoding exists purely to make the comparison feel more favorable than any of the individual facts would on their own."
+      }
+    },
+    "lack_of_visualization_literacy": {
+      "baseComponent": "intent-question",
+      "meta": {
+        "intentId": "lack_of_visualization_literacy"
+      },
+      "parameters": {
+        "intentId": "lack_of_visualization_literacy",
+        "imageId": "2024-01",
+        "imageName": "VisLies 2024 — “Inflated Bars”",
+        "imageDescription": "A TV news graphic asking “Is inflation affecting your family?” The bar lengths do not reflect the poll values, the layout is confusing, and the “yes” and “no” percentages (195% and 124%) exceed 100%.",
+        "why": "Nothing here suggests a deliberate strategy — the numbers don't even support a coherent narrative (both answers over 100% undercuts either side of the question). It reads as a straightforward production error: bars drawn without checking they match the labeled values, and percentages that were never sanity-checked against the fact that a two-option poll cannot exceed 100% in total. That is unfamiliarity with basic charting constraints, not manipulation."
+      }
+    },
+    "selective_reporting": {
+      "baseComponent": "intent-question",
+      "meta": {
+        "intentId": "selective_reporting"
+      },
+      "parameters": {
+        "intentId": "selective_reporting",
+        "imageId": "2017-02",
+        "imageName": "VisLies 2017 — “Cherry-Picked Climate”",
+        "imageDescription": "A graph of average global temperature from 1997 to 2012, headlined “OOPS!”. It cherry-picks the 1997–2012 period, using a subset of the data that supports a desired conclusion and does not represent the larger temperature trend.",
+        "why": "The underlying data are accurate, but the fifteen-year window is chosen specifically because it starts on an unusually warm year, making the longer-term warming trend look flat or reversed. This is selective reporting in its purest form: an accurate subset used to misrepresent the accurate whole."
+      }
+    },
+    "space_and_format_constraints": {
+      "baseComponent": "intent-question",
+      "meta": {
+        "intentId": "space_and_format_constraints"
+      },
+      "parameters": {
+        "intentId": "space_and_format_constraints",
+        "imageId": "2018-05",
+        "imageName": "VisLies 2018 — “Helpings of Pie”",
+        "imageDescription": "A textbook figure showing a many-wedge pie chart, printed without color. There are too many wedges to keep track of, and printing the chart without color makes it hard to understand.",
+        "why": "The chart was designed with color-coded wedges in mind, but the print format of the book renders it in grayscale, collapsing many distinguishable categories into indistinguishable gray slices. The misrepresentation follows directly from a publication-format constraint (monochrome printing) rather than from the original design intent."
+      }
+    },
+    "unintentional_context_omission": {
+      "baseComponent": "intent-question",
+      "meta": {
+        "intentId": "unintentional_context_omission"
+      },
+      "parameters": {
+        "intentId": "unintentional_context_omission",
+        "imageId": "2017-22",
+        "imageName": "VisLies 2017 — “The Legend Must Die”",
+        "imageDescription": "A bar chart of yearly counts (2003–2017) with a color legend placed below the plot instead of axis labels. The chart uses a legend instead of bar labels, but all bars and legend entries are the same shade of blue, so the items cannot be cross-referenced.",
+        "why": "Nothing about this chart suggests a persuasive goal — there is no favorable narrative being protected. It reads as a plain construction oversight: the designer used a legend-and-color scheme without noticing every entry rendered in the same shade, making the labels useless by accident rather than by design."
+      }
+    },
+    "overlapping_elements": {
+      "type": "questionnaire",
+      "response": [
+        {
+          "id": "title",
+          "type": "textOnly",
+          "prompt": "## Intent Overlap / Distinctiveness",
+          "restartEnumeration": true
+        },
+        {
+          "id": "subtitle",
+          "type": "textOnly",
+          "prompt": "##### This section is about the **distinctiveness** of the intents in this taxonomy. We want to know if you think any of the intents are too similar to each other, or if any are missing.\nAll the intents definitions are reported below.",
+          "restartEnumeration": true
+        },
+        {
+          "id": "link",
+          "type": "textOnly",
+          "prompt": "##### For your convenience, you can also find the complete intents definitions and exemplars in a separate document here: <a href='https://drive.google.com/file/d/1AVlipxszIyGZCiaBDt6TXItaVWOe2tuA/view?usp=sharing' target='_blank'>Intent Definitions and Exemplars</a>",
+          "restartEnumeration": true
+        },
+        {
+          "id": "divider",
+          "type": "divider"
+        },
+        {
+          "id": "aesthetic_driven_misrepresentation|intent-name",
+          "type": "textOnly",
+          "prompt": "<h3 style='color: #820445;'>Aesthetic-Driven Misrepresentation</h3>",
+          "restartEnumeration": true
+        },
+        {
+          "id": "aesthetic_driven_misrepresentation|intent-definition",
+          "type": "textOnly",
+          "prompt": "**Definition**: The author prioritizes the visual appeal of the visualizations, giving them precedence over accuracy. These stylistic preferences, such as decorative choices, lead to misinterpretation, despite the author's intention not to mislead.",
+          "restartEnumeration": true
+        },
+        {
+          "id": "aesthetic_driven_misrepresentation|overlap-score",
+          "prompt": "Rate the **overlap / distinctness** of the intent.**&nbsp;**",
+          "secondaryText": "The extent to which this intent captures something not already covered by another intent in the taxonomy, i.e. whether it can be reliably told apart from the others.",
+          "infoText": "This is a 5-point Likert scale from 'Strongly overlaps' to 'Clearly distinct'. Select the number that best represents your opinion.",
+          "type": "likert",
+          "numItems": 5,
+          "leftLabel": "Strongly overlaps",
+          "rightLabel": "Clearly distinct"
+        },
+        {
+          "id": "aesthetic_driven_misrepresentation|overlap-items",
+          "prompt": "Does this intent overlap with any **other intent** in the list? If so, which one(s), and how?**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "aesthetic_driven_misrepresentation|overlap-comments",
+          "prompt": "Do you identify any suggestions for improving the **overlap / distinctness** of this intent?**&nbsp;**",
+          "secondaryText": "E.G.: Revise wording / Merge with another intent / Split into sub-intents / Remove",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },{
+          "id": "divider",
+          "type": "divider"
+        },
+        {
+          "id": "bias_exploitation|intent-name",
+          "type": "textOnly",
+          "prompt": "<h3 style='color: #820445;'>Bias Exploitation</h3>",
+          "restartEnumeration": true
+        },
+        {
+          "id": "bias_exploitation|intent-definition",
+          "type": "textOnly",
+          "prompt": "**Definition**: The visualization is crafted to take advantage of known human visual perceptual or cognitive biases in order to push the reader to a particular interpretation. For example, the author may use a truncated axis to amplify perceived trends.",
+          "restartEnumeration": true
+        },
+        {
+          "id": "bias_exploitation|overlap-score",
+          "prompt": "Rate the **overlap / distinctness** of the intent.**&nbsp;**",
+          "secondaryText": "The extent to which this intent captures something not already covered by another intent in the taxonomy, i.e. whether it can be reliably told apart from the others.",
+          "infoText": "This is a 5-point Likert scale from 'Strongly overlaps' to 'Clearly distinct'. Select the number that best represents your opinion.",
+          "type": "likert",
+          "numItems": 5,
+          "leftLabel": "Strongly overlaps",
+          "rightLabel": "Clearly distinct"
+        },
+        {
+          "id": "bias_exploitation|overlap-items",
+          "prompt": "Does this intent overlap with any **other intent** in the list? If so, which one(s), and how?**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "bias_exploitation|overlap-comments",
+          "prompt": "Do you identify any suggestions for improving the **overlap / distinctness** of this intent?**&nbsp;**",
+          "secondaryText": "E.G.: Revise wording / Merge with another intent / Split into sub-intents / Remove",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "divider",
+          "type": "divider"
+        },
+        {
+          "id": "claim_supporting_manipulation|intent-name",
+          "type": "textOnly",
+          "prompt": "<h3 style='color: #820445;'>Claim-Supporting Manipulation</h3>",
+          "restartEnumeration": true
+        },
+        {
+          "id": "claim_supporting_manipulation|intent-definition",
+          "type": "textOnly",
+          "prompt": "**Definition**: The author shapes the visualization and its caption to highlight a desired pattern or hide counter-evidence. The goal is to persuade the reader to adopt a particular perspective, for example, by spreading disinformation about COVID-19.",
+          "restartEnumeration": true
+        },
+        {
+          "id": "claim_supporting_manipulation|overlap-score",
+          "prompt": "Rate the **overlap / distinctness** of the intent.**&nbsp;**",
+          "secondaryText": "The extent to which this intent captures something not already covered by another intent in the taxonomy, i.e. whether it can be reliably told apart from the others.",
+          "infoText": "This is a 5-point Likert scale from 'Strongly overlaps' to 'Clearly distinct'. Select the number that best represents your opinion.",
+          "type": "likert",
+          "numItems": 5,
+          "leftLabel": "Strongly overlaps",
+          "rightLabel": "Clearly distinct"
+        },
+        {
+          "id": "claim_supporting_manipulation|overlap-items",
+          "prompt": "Does this intent overlap with any **other intent** in the list? If so, which one(s), and how?**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "claim_supporting_manipulation|overlap-comments",
+          "prompt": "Do you identify any suggestions for improving the **overlap / distinctness** of this intent?**&nbsp;**",
+          "secondaryText": "E.G.: Revise wording / Merge with another intent / Split into sub-intents / Remove",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "divider",
+          "type": "divider"
+        },
+        {
+          "id": "context_distortion|intent-name",
+          "type": "textOnly",
+          "prompt": "<h3 style='color: #820445;'>Context Distortion</h3>",
+          "restartEnumeration": true
+        },
+        {
+          "id": "context_distortion|intent-definition",
+          "type": "textOnly",
+          "prompt": "**Definition**: The author removes (or hides/omits) relevant context that is essential for accurate interpretation of the visualization (missing labels, explanations, legends). The goal is to persuade the reader towards a particular perspective.",
+          "restartEnumeration": true
+        },
+        {
+          "id": "context_distortion|overlap-score",
+          "prompt": "Rate the **overlap / distinctness** of the intent.**&nbsp;**",
+          "secondaryText": "The extent to which this intent captures something not already covered by another intent in the taxonomy, i.e. whether it can be reliably told apart from the others.",
+          "infoText": "This is a 5-point Likert scale from 'Strongly overlaps' to 'Clearly distinct'. Select the number that best represents your opinion.",
+          "type": "likert",
+          "numItems": 5,
+          "leftLabel": "Strongly overlaps",
+          "rightLabel": "Clearly distinct"
+        },
+        {
+          "id": "context_distortion|overlap-items",
+          "prompt": "Does this intent overlap with any **other intent** in the list? If so, which one(s), and how?**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "context_distortion|overlap-comments",
+          "prompt": "Do you identify any suggestions for improving the **overlap / distinctness** of this intent?**&nbsp;**",
+          "secondaryText": "E.G.: Revise wording / Merge with another intent / Split into sub-intents / Remove",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "divider",
+          "type": "divider"
+        },
+        {
+          "id": "deliberate_reader_confusion|intent-name",
+          "type": "textOnly",
+          "prompt": "<h3 style='color: #820445;'>Deliberate Reader Confusion</h3>",
+          "restartEnumeration": true
+        },
+        {
+          "id": "deliberate_reader_confusion|intent-definition",
+          "type": "textOnly",
+          "prompt": "**Definition**: The author introduces unnecessary complexity, such as ambiguous encodings, to create confusion and make the reader more receptive to the author's narrative.",
+          "restartEnumeration": true
+        },
+        {
+          "id": "deliberate_reader_confusion|overlap-score",
+          "prompt": "Rate the **overlap / distinctness** of the intent.**&nbsp;**",
+          "secondaryText": "The extent to which this intent captures something not already covered by another intent in the taxonomy, i.e. whether it can be reliably told apart from the others.",
+          "infoText": "This is a 5-point Likert scale from 'Strongly overlaps' to 'Clearly distinct'. Select the number that best represents your opinion.",
+          "type": "likert",
+          "numItems": 5,
+          "leftLabel": "Strongly overlaps",
+          "rightLabel": "Clearly distinct"
+        },
+        {
+          "id": "deliberate_reader_confusion|overlap-items",
+          "prompt": "Does this intent overlap with any **other intent** in the list? If so, which one(s), and how?**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "deliberate_reader_confusion|overlap-comments",
+          "prompt": "Do you identify any suggestions for improving the **overlap / distinctness** of this intent?**&nbsp;**",
+          "secondaryText": "E.G.: Revise wording / Merge with another intent / Split into sub-intents / Remove",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "divider",
+          "type": "divider"
+        },
+        {
+          "id": "lack_of_visualization_literacy|intent-name",
+          "type": "textOnly",
+          "prompt": "<h3 style='color: #820445;'>Lack of Visualization Literacy</h3>",
+          "restartEnumeration": true
+        },
+        {
+          "id": "lack_of_visualization_literacy|intent-definition",
+          "type": "textOnly",
+          "prompt": "**Definition**: The author is unfamiliar with best practices in visualization and inadvertently introduces misleading elements. For example, the author may choose inappropriate chart types or a design that inadvertently leads to misleading conclusions.",
+          "restartEnumeration": true
+        },
+        {
+          "id": "lack_of_visualization_literacy|overlap-score",
+          "prompt": "Rate the **overlap / distinctness** of the intent.**&nbsp;**",
+          "secondaryText": "The extent to which this intent captures something not already covered by another intent in the taxonomy, i.e. whether it can be reliably told apart from the others.",
+          "infoText": "This is a 5-point Likert scale from 'Strongly overlaps' to 'Clearly distinct'. Select the number that best represents your opinion.",
+          "type": "likert",
+          "numItems": 5,
+          "leftLabel": "Strongly overlaps",
+          "rightLabel": "Clearly distinct"
+        },
+        {
+          "id": "lack_of_visualization_literacy|overlap-items",
+          "prompt": "Does this intent overlap with any **other intent** in the list? If so, which one(s), and how?**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "lack_of_visualization_literacy|overlap-comments",
+          "prompt": "Do you identify any suggestions for improving the **overlap / distinctness** of this intent?**&nbsp;**",
+          "secondaryText": "E.G.: Revise wording / Merge with another intent / Split into sub-intents / Remove",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "divider",
+          "type": "divider"
+        },
+        {
+          "id": "selective_reporting|intent-name",
+          "type": "textOnly",
+          "prompt": "<h3 style='color: #820445;'>Selective Reporting</h3>",
+          "restartEnumeration": true
+        },
+        {
+          "id": "selective_reporting|intent-definition",
+          "type": "textOnly",
+          "prompt": "**Definition**: The author reports only partial information, such as reporting partial data, focusing/highlighting on a data subset. The goal is to provide a skewed representation of the information, aiming at persuading the reader towards a particular perspective.",
+          "restartEnumeration": true
+        },
+        {
+          "id": "selective_reporting|overlap-score",
+          "prompt": "Rate the **overlap / distinctness** of the intent.**&nbsp;**",
+          "secondaryText": "The extent to which this intent captures something not already covered by another intent in the taxonomy, i.e. whether it can be reliably told apart from the others.",
+          "infoText": "This is a 5-point Likert scale from 'Strongly overlaps' to 'Clearly distinct'. Select the number that best represents your opinion.",
+          "type": "likert",
+          "numItems": 5,
+          "leftLabel": "Strongly overlaps",
+          "rightLabel": "Clearly distinct"
+        },
+        {
+          "id": "selective_reporting|overlap-items",
+          "prompt": "Does this intent overlap with any **other intent** in the list? If so, which one(s), and how?**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "selective_reporting|overlap-comments",
+          "prompt": "Do you identify any suggestions for improving the **overlap / distinctness** of this intent?**&nbsp;**",
+          "secondaryText": "E.G.: Revise wording / Merge with another intent / Split into sub-intents / Remove",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "divider",
+          "type": "divider"
+        },
+        {
+          "id": "space_and_format_constraints|intent-name",
+          "type": "textOnly",
+          "prompt": "<h3 style='color: #820445;'>Space and Format Constraints</h3>",
+          "restartEnumeration": true
+        },
+        {
+          "id": "space_and_format_constraints|intent-definition",
+          "type": "textOnly",
+          "prompt": "**Definition**: Constraints (such as space constraints, image size/format) limit the design or presentation of the visualization. To cope with these constraints, the author may incur information loss, which can lead to misrepresentation.",
+          "restartEnumeration": true
+        },
+        {
+          "id": "space_and_format_constraints|overlap-score",
+          "prompt": "Rate the **overlap / distinctness** of the intent.**&nbsp;**",
+          "secondaryText": "The extent to which this intent captures something not already covered by another intent in the taxonomy, i.e. whether it can be reliably told apart from the others.",
+          "infoText": "This is a 5-point Likert scale from 'Strongly overlaps' to 'Clearly distinct'. Select the number that best represents your opinion.",
+          "type": "likert",
+          "numItems": 5,
+          "leftLabel": "Strongly overlaps",
+          "rightLabel": "Clearly distinct"
+        },
+        {
+          "id": "space_and_format_constraints|overlap-items",
+          "prompt": "Does this intent overlap with any **other intent** in the list? If so, which one(s), and how?**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "space_and_format_constraints|overlap-comments",
+          "prompt": "Do you identify any suggestions for improving the **overlap / distinctness** of this intent?**&nbsp;**",
+          "secondaryText": "E.G.: Revise wording / Merge with another intent / Split into sub-intents / Remove",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "divider",
+          "type": "divider"
+        },
+        {
+          "id": "unintentional_context_omission|intent-name",
+          "type": "textOnly",
+          "prompt": "<h3 style='color: #820445;'>Unintentional Context Omission</h3>",
+          "restartEnumeration": true
+        },
+        {
+          "id": "unintentional_context_omission|intent-definition",
+          "type": "textOnly",
+          "prompt": "**Definition**: Accidental omissions of relevant context that are essential for accurate interpretation of the visualization (missing labels, explanations, legends). The misleading purpose is not deliberate.",
+          "restartEnumeration": true
+        },
+        {
+          "id": "unintentional_context_omission|overlap-score",
+          "prompt": "Rate the **overlap / distinctness** of the intent.**&nbsp;**",
+          "secondaryText": "The extent to which this intent captures something not already covered by another intent in the taxonomy, i.e. whether it can be reliably told apart from the others.",
+          "infoText": "This is a 5-point Likert scale from 'Strongly overlaps' to 'Clearly distinct'. Select the number that best represents your opinion.",
+          "type": "likert",
+          "numItems": 5,
+          "leftLabel": "Strongly overlaps",
+          "rightLabel": "Clearly distinct"
+        },
+        {
+          "id": "unintentional_context_omission|overlap-items",
+          "prompt": "Does this intent overlap with any **other intent** in the list? If so, which one(s), and how?**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "unintentional_context_omission|overlap-comments",
+          "prompt": "Do you identify any suggestions for improving the **overlap / distinctness** of this intent?**&nbsp;**",
+          "secondaryText": "E.G.: Revise wording / Merge with another intent / Split into sub-intents / Remove",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        }
+      ]
+    },
+    "overall": {
+      "type": "questionnaire",
+      "response": [
+        {
+          "id": "title",
+          "type": "textOnly",
+          "prompt": "## Overall Assessment of the Taxonomy",
+          "restartEnumeration": true
+        },
+        {
+          "id": "divider",
+          "type": "divider"
+          
+        },
+        {
+          "id": "aaa",
+          "type": "textOnly",
+          "prompt": "&nbsp;&nbsp;",
+          "restartEnumeration": true
+        },
+        {
+          "id": "overall-completeness-score",
+          "prompt": "**Taxonomy Completeness**: Do these nine intents adequately cover the space of authorial intents/factors behind misleading visualizations?.**&nbsp;**",
+          "secondaryText": "The extent to which the taxonomy captures the full range of authorial intents/factors behind misleading visualizations.",
+          "infoText": "This is a 7-point Likert scale from 'Incomplete' to 'Complete'. Select the number that best represents your opinion.",
+          "type": "likert",
+          "numItems": 7,
+          "leftLabel": "Incomplete",
+          "rightLabel": "Complete"
+        },
+        {
+          "id": "overall-completeness-comments",
+          "prompt": "Do you identify any suggestions for improving the **Taxonomy Completeness**?**&nbsp;**",
+          "secondaryText": "E.g., what is missing?",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "divider",
+          "type": "divider"
+        },
+        {
+          "id": "aaa",
+          "type": "textOnly",
+          "prompt": "&nbsp;&nbsp;",
+          "restartEnumeration": true
+        },
+        {
+          "id": "overall-granularity-score",
+          "prompt": "**Taxonomy Granularity**: Is the level of granularity appropriate (not too fine-grained, not too coarse)?.**&nbsp;**",
+          "secondaryText": "E.g., are the intents too broad or too specific?",
+          "infoText": "This is a 7-point Likert scale from 'Unadequate' to 'Adequate'. Select the number that best represents your opinion.",
+          "type": "likert",
+          "numItems": 7,
+          "leftLabel": "Unadequate",
+          "rightLabel": "Adequate"
+        },
+        {
+          "id": "overall-granularity-comments",
+          "prompt": "Do you identify any suggestions for improving the **Taxonomy Granularity**?**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        },
+        {
+          "id": "divider",
+          "type": "divider"
+        },
+        {
+          "id": "aaa",
+          "type": "textOnly",
+          "prompt": "&nbsp;&nbsp;",
+          "restartEnumeration": true
+        },
+        {
+          "id": "overall-overall-score",
+          "prompt": "How would you rate the overall quality and usefulness of this taxonomy for annotating or evaluating misleading visualizations?.**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "This is a 7-point Likert scale from 'Unuseful' to 'Useful'. Select the number that best represents your opinion.",
+          "type": "likert",
+          "numItems": 7,
+          "leftLabel": "Unuseful",
+          "rightLabel": "Useful"
+        },
+        {
+          "id": "overall-overall-comments",
+          "prompt": "Any additional comments you would like to share?**&nbsp;**",
+          "secondaryText": "",
+          "infoText": "Your response can be a detailed explanation or multiple sentences.",
+          "type": "longText",
+          "placeholder": "Type your answer here...",
+          "required": false
+        }
+      ]
+    }
+  },
+  "sequence": {
+    "order": "fixed",
+    "components": [
+      "consent",
+      "introduction",
+      "profiling",
+      "aesthetic_driven_misrepresentation",
+      "claim_supporting_manipulation",
+      "bias_exploitation",
+      "context_distortion",
+      "deliberate_reader_confusion",
+      "lack_of_visualization_literacy",
+      "selective_reporting",
+      "space_and_format_constraints",
+      "unintentional_context_omission",
+      "overlapping_elements",
+      "overall"
+    ]
+  }
+}
