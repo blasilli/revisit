@@ -8,14 +8,14 @@
       "Marco Angelini"
     ],
     "date": "2023-04-30",
-    "description": "A demo of form elements in reVISit.",
+    "description": "",
     "organizations": [
       "Sapienza University of Rome",
       "Link Campus University"
     ]
   },
   "uiConfig": {
-    "contactEmail": "contact@revisit.dev",
+    "contactEmail": "blasilli@diag.uniroma1.it",
     "helpTextPath": "demo-survey/assets/help.md",
     "logoPath": "revisitAssets/revisitLogoSquare.svg",
     "withProgressBar": true,
