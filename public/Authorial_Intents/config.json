@@ -263,6 +263,16 @@
           "leftLabel": "Very Poor",
           "rightLabel": "Excellent",
           "numItems": 7
+        },
+        {
+          "id": "expertiseGenerativeAI",
+          "prompt": "Rate your expertise in **generative AI** from 1 (very poor) to 7 (excellent).**&nbsp;**",
+          "required": true,
+          "location": "aboveStimulus",
+          "type": "likert",
+          "leftLabel": "Very Poor",
+          "rightLabel": "Excellent",
+          "numItems": 7
         }
       ]
     },
