@@ -1,0 +1,181 @@
+{
+  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v2.3.2/src/parser/StudyConfigSchema.json",
+  "studyMetadata": {
+    "title": "Clustering Perception",
+    "version": "pilot",
+    "authors": [
+      "Graziano Blasilli",
+      "Giuseppe Santucci"
+    ],
+    "date": "2026",
+    "description": "A study on the perception of clustering in data visualization.",
+    "organizations": [
+      "Sapienza University of Rome"
+    ]
+  },
+  "uiConfig": {
+    "contactEmail": "blasilli@diag.uniroma1.it",
+    "helpTextPath": "demo-survey/assets/help.md",
+    "logoPath": "revisitAssets/revisitLogoSquare.svg",
+    "withProgressBar": true,
+    "autoDownloadStudy": false,
+    "withSidebar": false,
+    "enumerateQuestions": true
+  },
+  "baseComponents": {
+    "question": {
+      "type": "react-component",
+      "path": "clustering/assets/ClusterPair.jsx",
+      "instructionLocation": "aboveStimulus",
+      "response": [
+        {
+          "id": "choice",
+          "prompt": "Do the two scatterplots look similar in representing the clusters, or does one of them look better? There is no correct answer: we are interested in what you perceive.",
+          "secondaryText": "Consider the shape of the clusters, whether points of the same color are grouped together, how well separated the clusters are, and how tightly the points within each cluster are grouped.",
+          "infoText": "This is a 5-point Likert scale from 'Not a real/meaningful cause' to 'Clearly a real and meaningful cause'. Select the number that best represents your opinion.",
+          "type": "buttons",
+          "options": [
+            "A (left looks better)",
+            "BOTH (look similar)",
+            "B (right looks better)"
+          ]
+        }
+      ]
+    }
+  },
+  "components": {
+    "consent": {
+      "type": "markdown",
+      "path": "clustering/assets/consent.md",
+      "nextButtonText": "Agree",
+      "response": [
+        {
+          "id": "consent",
+          "prompt": "Do you consent to the study and wish to continue?",
+          "requiredValue": "Accept",
+          "location": "belowStimulus",
+          "type": "radio",
+          "options": ["Decline", "Accept"]
+        }
+      ]
+    },
+    "introduction": {
+      "type": "markdown",
+      "path": "clustering/assets/introduction.md",
+      "response": []
+    },
+    "profiling": {
+      "type": "questionnaire",
+      "response": [
+        {
+          "id": "education",
+          "prompt": "What is the highest level of education you have completed?",
+          "required": true,
+          "location": "aboveStimulus",
+          "type": "dropdown",
+          "placeholder": "Select the option that best represents your level. Scroll down to see all options.",
+          "options": [
+            "Doctoral Degree",
+            "Master's Degree",
+            "Bachelor's Degree",
+            "High School",
+            "Other",
+            "Prefer not to say"
+          ]
+        },
+        {
+          "id": "position",
+          "prompt": "What is your current position?",
+          "required": true,
+          "location": "aboveStimulus",
+          "type": "dropdown",
+          "placeholder": "Select the option that best represents your position. Scroll down to see all options.",
+          "options": [
+            "Full Professor",
+            "Associate Professor",
+            "Assistant Professor",
+            "Postdoctoral Researcher",
+            "PhD Student",
+            "Master's Student",
+            "Bachelor's Student",
+            "Industry Professional",
+            "Other",
+            "Prefer not to say"
+          ]
+        }
+      ]
+    },
+    "P1": {
+      "baseComponent": "question",
+      "meta": {
+        "idA": "D69C3XD5JYEGT9DK3FKD",
+        "idB": "KP1VX8Z086DFX9H6BYEG"
+      },
+      "parameters": {
+        "idA": "D69C3XD5JYEGT9DK3FKD",
+        "idB": "KP1VX8Z086DFX9H6BYEG"
+      }
+    },
+    "P2": {
+      "baseComponent": "question",
+      "meta": {
+        "idA": "1B9WA0ZRKD8SXV8AYK19",
+        "idB": "XHQ38V2Y73P667F79WHN"
+      },
+      "parameters": {
+        "idA": "1B9WA0ZRKD8SXV8AYK19",
+        "idB": "XHQ38V2Y73P667F79WHN"
+      }
+    },
+    "P3": {
+      "baseComponent": "question",
+      "meta": {
+        "idA": "01J8YS1BMH2T4CF7TKT0",
+        "idB": "CP6WJBHQQ851PQ1JTN76"
+      },
+      "parameters": {
+        "idA": "01J8YS1BMH2T4CF7TKT0",
+        "idB": "CP6WJBHQQ851PQ1JTN76"
+      }
+    },
+    "T01-1": {
+      "baseComponent": "question",
+      "meta": {
+        "idA": "9QTXP4HNXN4QSEDEG6WQ",
+        "idB": "WC6RKKMPZ9TCWP3Q2W6N"
+      },
+      "parameters": {
+        "idA": "9QTXP4HNXN4QSEDEG6WQ",
+        "idB": "WC6RKKMPZ9TCWP3Q2W6N"
+      }
+    },
+    "T01-2": {
+      "baseComponent": "question",
+      "meta": {
+        "idA": "WC6RKKMPZ9TCWP3Q2W6N",
+        "idB": "9QTXP4HNXN4QSEDEG6WQ"
+      },
+      "parameters": {
+        "idA": "WC6RKKMPZ9TCWP3Q2W6N",
+        "idB": "9QTXP4HNXN4QSEDEG6WQ"
+      }
+    }
+  },
+  "sequence": {
+    "order": "fixed",
+    "components": [
+      "consent",
+      "introduction",
+      "profiling",
+      "P1",
+      "P2",
+      "P3",
+      {
+        "order": "latinSquare",
+        "components": [
+          {"order": "random", "numSamples": 1, "components": ["T01-1", "T01-2"]}
+        ]
+      }
+    ]
+  }
+}
