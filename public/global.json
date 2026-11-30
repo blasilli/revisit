@@ -1,11 +1,15 @@
 {
   "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v2.3.2/src/parser/GlobalConfigSchema.json",
   "configsList": [
+    "clustering",
     "Authorial_Intents",
     "TrueVisLies",
     "TrueVisLiesInternal"
   ],
   "configs": {
+    "clustering": {
+      "path": "clustering/config.json"
+    },
     "Authorial_Intents": {
       "path": "Authorial_Intents/config.json"
     },
